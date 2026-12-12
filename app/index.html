@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Charcutería">
-<title>Charcutería 1.2.2</title>
+<title>Charcutería 1.2.3</title>
 <style>
   :root{
     --bg:#120e0d;
@@ -469,8 +469,28 @@
   .print-acciones .btn-primary{flex:1}
   .print-acciones .btn-ghost{flex:0 0 auto}
   @media (min-width:700px){.overlay{align-items:center;padding:20px}.print-sheet{border-radius:20px}}
+  .item-receta .item-main{cursor:pointer}
+  .btn-ver{font-size:13px;padding:9px 18px;border-radius:10px}
+  .ver-acciones{flex-wrap:wrap;position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:#1b1411;padding:10px 0 calc(18px + env(safe-area-inset-bottom));margin-bottom:calc(-18px - env(safe-area-inset-bottom))}
+  .ver-acciones .btn-ghost{flex:1 1 auto}
+  .ver-acciones .btn-primary{flex:1 1 100%}
+  #ver-doc .print-doc{background:transparent;color:#eaddd3;font-size:13px}
+  #ver-doc .doc-head{border-bottom-width:2px}
+  #ver-doc .doc-head .logo,#ver-doc .brand,#ver-doc .foot{display:none}
+  #ver-doc h1{color:#f4e9e1;font-size:21px}
+  #ver-doc h2{color:#e8a468;border-bottom-color:#3a2d26;font-size:14px}
+  #ver-doc .meta,#ver-doc .muted{color:#9b887d;font-size:11px}
+  #ver-doc th,#ver-doc td{border-bottom-color:#2f2520}
+  #ver-doc th{background:#2a1d17;color:#e8b07a;font-size:11px}
+  #ver-doc .grupo td{background:#211815;color:#e8a468;font-size:10.5px}
+  #ver-doc .stat{background:#17110f;border-color:#2a211d;border-top-color:#e2955c}
+  #ver-doc .stat span{color:#a08d82;font-size:10px}
+  #ver-doc .stat strong{color:#f4e9e1;font-size:15px}
+  #ver-doc .aviso{background:#2e2513;border-color:#5a4520;border-left-color:#e2955c;color:#f0cd8c}
+  #ver-doc .aviso.bad{background:#331816;border-color:#c0392b;color:#f0a09a}
+
   @media print{
-    .app,.tabbar,.toast,#print-overlay{display:none !important}
+    .app,.tabbar,.toast,#print-overlay,#ver-overlay{display:none !important}
     #print-root{display:block !important}
     html,body{background:#fff !important}
   }
@@ -498,7 +518,7 @@
       <circle cx="24" cy="23" r="1.2" fill="#f7e7d8" opacity=".65"/>
     </svg>
     <div>
-      <h1>Charcutería <span class="app-version" id="app-version">1.2.2</span></h1>
+      <h1>Charcutería <span class="app-version" id="app-version">1.2.3</span></h1>
       <p>curado seco · fermentados · cocidos</p>
     </div>
     <select class="idioma-sel" id="idioma" aria-label="Idioma">
@@ -930,6 +950,21 @@
 
 <div id="print-root" aria-hidden="true"></div>
 
+<div class="overlay" id="ver-overlay" hidden>
+  <div class="print-sheet" id="ver-sheet" role="dialog" aria-modal="true" aria-labelledby="ver-title">
+    <div class="print-head">
+      <h2 id="ver-title">Receta</h2>
+      <button type="button" class="print-close" id="ver-close" aria-label="Cerrar">×</button>
+    </div>
+    <div id="ver-doc"></div>
+    <div class="print-acciones ver-acciones">
+      <button type="button" class="btn-ghost" id="ver-editar">Editar receta</button>
+      <button type="button" class="btn-ghost" id="ver-imprimir">Imprimir / PDF</button>
+      <button type="button" class="btn-primary" id="ver-iniciar">Iniciar lote</button>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="print-overlay" hidden>
   <div class="print-sheet" role="dialog" aria-modal="true" aria-labelledby="print-title">
     <div class="print-head">
@@ -1008,7 +1043,7 @@
     </div>
     <div class="datos-bloque">
       <h3>Acerca de</h3>
-      <p class="about-title">Charcutería <strong id="about-version">1.2.2</strong></p>
+      <p class="about-title">Charcutería <strong id="about-version">1.2.3</strong></p>
       <p class="hint">Autor: <strong>ForzaDos</strong> · calculadora offline: los datos se guardan solo en este dispositivo.</p>
     </div>
   </div>
@@ -1231,7 +1266,7 @@
 (function () {
   'use strict';
 
-  var APP_VERSION = '1.2.2';
+  var APP_VERSION = '1.2.3';
   var APP_AUTOR = 'ForzaDos';
 
   /* ===== CALC-INICIO ===== */
@@ -4928,7 +4963,7 @@
       '.print-doc tr,.print-doc .paso,.print-doc .stat,.print-doc .aviso{page-break-inside:avoid}',
       '.print-doc h1,.print-doc h2,.print-doc h3{page-break-after:avoid}',
       '.print-doc ol{list-style:none;counter-reset:paso;margin:4px 0 8px;padding:0}',
-      '.print-doc .paso{counter-increment:paso;position:relative;margin:0 0 6px;padding:1px 0 1px 28px;white-space:pre-wrap}',
+      '.print-doc .paso{display:block;counter-increment:paso;position:relative;margin:0 0 6px;padding:1px 0 1px 28px;white-space:pre-wrap}',
       '.print-doc .paso:before{content:counter(paso);position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;background:#c75b45;color:#fff;text-align:center;font-size:8.5pt;line-height:19px;font-weight:700}',
       '.print-doc .foot{margin-top:18px;border-top:1px solid #e2b8a8;padding-top:5px;font-size:8pt;color:#8a7a70}',
       '.print-doc .aviso{border:1px solid #e2b8a8;border-left:4px solid #e2955c;background:#fdf6ee;padding:5px 8px;margin:4px 0}',
@@ -5095,6 +5130,24 @@
     var e = recetaPorId(id);
     if (!e) return;
     enviarImpresion(fichaRecetaDoc(e.data, e.nombre, e.notas));
+  }
+
+  // Ver una receta sin entrar a editarla: la misma ficha que se imprime, en pantalla.
+  var verRecetaId = '';
+  function verReceta(id) {
+    var e = recetaPorId(id);
+    if (!e) return;
+    verRecetaId = id;
+    $('ver-editar').hidden = state.editandoReceta; // con otra receta en el editor no se puede abrir esta
+    var doc = fichaRecetaDoc(e.data, e.nombre, e.notas);
+    $('ver-doc').innerHTML = '<style>' + doc.css + '</style><div class="print-doc">' + doc.body + '</div>';
+    $('ver-overlay').hidden = false;
+    $('ver-sheet').scrollTop = 0;
+    $('ver-close').focus();
+  }
+
+  function cerrarVerReceta() {
+    $('ver-overlay').hidden = true;
   }
 
   function imprimirRecetaEditor() {
@@ -6040,6 +6093,12 @@
     }
     var actions = document.createElement('div');
     actions.className = 'item-actions';
+    var ver = document.createElement('button');
+    ver.type = 'button';
+    ver.className = 'btn-primary btn-ver';
+    ver.textContent = tx('Ver');
+    ver.addEventListener('click', function () { verReceta(rec.id); });
+    main.addEventListener('click', function () { verReceta(rec.id); });
     var abrir = document.createElement('button');
     abrir.type = 'button';
     abrir.className = 'btn-mini';
@@ -6085,6 +6144,7 @@
     lista.appendChild(borrar);
     menu.appendChild(summary);
     menu.appendChild(lista);
+    actions.appendChild(ver);
     actions.appendChild(abrir);
     actions.appendChild(menu);
     item.appendChild(main);
@@ -6128,7 +6188,7 @@
   }
 
   /* ===== eventos ===== */
-  var OVERLAYS = ['import-overlay', 'mov-overlay', 'elaborar-overlay', 'terminar-overlay', 'nuevo-lote-overlay', 'receta-overlay', 'print-overlay', 'datos-overlay'];
+  var OVERLAYS = ['import-overlay', 'mov-overlay', 'elaborar-overlay', 'terminar-overlay', 'nuevo-lote-overlay', 'receta-overlay', 'print-overlay', 'datos-overlay', 'ver-overlay'];
 
   function cerrarOverlayAbierto() {
     for (var i = 0; i < OVERLAYS.length; i++) {
@@ -6389,6 +6449,10 @@
       if (e.key === 'Enter') { e.preventDefault(); guardarModalReceta(false); }
     });
 
+    $('ver-close').addEventListener('click', cerrarVerReceta);
+    $('ver-editar').addEventListener('click', function () { cerrarVerReceta(); editarReceta(verRecetaId); });
+    $('ver-imprimir').addEventListener('click', function () { imprimirReceta(verRecetaId); });
+    $('ver-iniciar').addEventListener('click', function () { cerrarVerReceta(); abrirNuevoLote(verRecetaId); });
     OVERLAYS.forEach(function (id) {
       $(id).addEventListener('click', function (e) {
         if (e.target === this) this.hidden = true;

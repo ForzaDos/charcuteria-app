@@ -2,6 +2,11 @@
 
 La numeración actual es **1.0.x**. Las releases **1.4 a 1.7** son builds anteriores a ese cambio de numeración; se conservan como histórico.
 
+## 1.2.3 — 2026-12-12
+
+- **Ver una receta sin editarla**: en el recetario, cada receta tiene un botón **Ver** (también se abre tocando el nombre). Muestra la ficha completa (datos, avisos, ingredientes en gramos, tripa o envoltura, pasos y notas) y desde ahí se puede editar, imprimir o iniciar un lote.
+- Imprimir desde la web: los pasos ya no salen apretados en una columna angosta.
+
 ## 1.2.2 — 2026-11-21
 
 - **Cocidos y embutidos frescos: sin avisos de sal.** Ni un cocido ni un fresco pasan por la cámara, así que el % de sal depende de la receta: ya no aparecen los avisos de sal baja, de sal alta ni de «falta la sal», y el cuadro de sal queda en verde («según la receta»). Los avisos de nitrito y de cura (nitrito alto, cura #2 con nitrosaminas, sin cura) siguen igual. Los enteros, fermentados y salmueras no cambian.

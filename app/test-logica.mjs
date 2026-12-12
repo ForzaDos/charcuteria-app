@@ -12,7 +12,7 @@ if (scripts.length !== 1) throw new Error('Se esperaba un solo <script>, hay ' +
 
 // Reemplazar el arranque automático por una exportación de las funciones internas.
 const EXPORTA = [
-  'init', 'compute', 'RECETAS', 'leerLS', 'saldo', 'valorStock', 'crearItem', 'comprarItem',
+  'verReceta', 'init', 'compute', 'RECETAS', 'leerLS', 'saldo', 'valorStock', 'crearItem', 'comprarItem',
   'restarItem', 'corregirItem', 'anularMov', 'borrarItem', 'itemPorNombre', 'itemParaNombre',
   'crearLote', 'abrirLote', 'cerrarLote', 'lotePorId', 'guardarSesion', 'escribirSesion',
   'activaDiferente', 'descartarCambios', 'necesidadesCompras', 'prepararElaboracion', 'elaborarLote',
@@ -944,6 +944,17 @@ console.log('\n== Escalar según lo que tengo ==');
   const kgAntes = T.state.kg;
   const idx = T.state.ingredientes.findIndex((x) => x.rol === 'carnico');
   ok(T.escalarLote(idx, 850) === false && T.state.kg === kgAntes, 'un lote en proceso no se puede escalar');
+}
+
+console.log('\n== Ver receta ==');
+{
+  const { T, $: el } = cargarApp();
+  const rec = T.state.recetario[0];
+  const antes = JSON.stringify(T.state.recetario);
+  T.verReceta(rec.id);
+  ok(el('ver-overlay').hidden === false, 'Ver abre la vista');
+  ok(el('ver-doc').innerHTML.includes(rec.nombre) && el('ver-doc').innerHTML.includes('Ingredientes'), 'la vista muestra nombre e ingredientes');
+  ok(!T.state.editandoReceta && JSON.stringify(T.state.recetario) === antes, 'ver no entra a editar ni cambia la receta');
 }
 
 console.log('\n' + (fallos ? 'FALLOS: ' + fallos : 'TODO OK'));
