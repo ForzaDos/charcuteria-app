@@ -12,7 +12,7 @@ if (scripts.length !== 1) throw new Error('Se esperaba un solo <script>, hay ' +
 
 // Reemplazar el arranque automático por una exportación de las funciones internas.
 const EXPORTA = [
-  'verReceta', 'init', 'compute', 'RECETAS', 'leerLS', 'saldo', 'valorStock', 'crearItem', 'comprarItem',
+  'cambiarLlevaTripa', 'envolturasDe', 'fichaRecetaDoc', 'datosReceta', 'limpiarDataReceta', 'verReceta', 'init', 'compute', 'RECETAS', 'leerLS', 'saldo', 'valorStock', 'crearItem', 'comprarItem',
   'restarItem', 'corregirItem', 'anularMov', 'borrarItem', 'itemPorNombre', 'itemParaNombre',
   'crearLote', 'abrirLote', 'cerrarLote', 'lotePorId', 'guardarSesion', 'escribirSesion',
   'activaDiferente', 'descartarCambios', 'necesidadesCompras', 'prepararElaboracion', 'elaborarLote',
@@ -955,6 +955,61 @@ console.log('\n== Ver receta ==');
   ok(el('ver-overlay').hidden === false, 'Ver abre la vista');
   ok(el('ver-doc').innerHTML.includes(rec.nombre) && el('ver-doc').innerHTML.includes('Ingredientes'), 'la vista muestra nombre e ingredientes');
   ok(!T.state.editandoReceta && JSON.stringify(T.state.recetario) === antes, 'ver no entra a editar ni cambia la receta');
+}
+
+console.log('\n== La tripa es opcional ==');
+{
+  const { T, $: el } = cargarApp();
+  const coc = Object.keys(T.RECETAS).find((k) => T.RECETAS[k].tipo === 'cocido');
+  const l = T.crearLote({ recetaId: coc, kg: 2 });
+  T.abrirLote(l.id);
+  ok(T.compute(T.state).metros > 0 && !T.datosReceta().sinTripa, 'por defecto lleva tripa y no se guarda el campo');
+  ok(T.envolturasDe(T.datosReceta(), T.compute(T.state).metros).some((x) => x.clave === 'tripa'), 'por defecto la tripa está en las necesidades');
+  const pide = () => ({
+    compras: T.necesidadesCompras().items.some((x) => x.rol === 'tripa'),
+    faltantes: T.faltantesLote(T.lotePorId(l.id)).some((x) => /tripa/i.test(x.nombre)),
+    elaborar: T.prepararElaboracion(l.id).some((x) => x.rol === 'tripa')
+  });
+  const con = pide();
+  ok(con.compras && con.faltantes && con.elaborar, 'con tripa: compras, faltantes y elaborar la piden', con);
+  T.cambiarLlevaTripa(false);
+  const sin = pide();
+  ok(!sin.compras && !sin.faltantes && !sin.elaborar, 'sin tripa: ni compras, ni faltantes, ni elaborar la piden', sin);
+  const r = T.compute(T.state);
+  ok(r.metros === 0 && r.costoTripa === 0, 'sin tripa: 0 metros y 0 costo');
+  const d = T.datosReceta();
+  ok(d.sinTripa === true && !d.tripaId, 'sin tripa: queda guardado en los datos del lote');
+  ok(T.lotePorId(l.id).data.sinTripa === true, 'sin tripa: llega al lote');
+  ok(!T.envolturasDe(d, T.compute(T.estadoDeData(d)).metros).some((x) => x.clave === 'tripa'), 'sin tripa: no se pide tripa');
+  ok(T.limpiarDataReceta(d).sinTripa === true, 'sin tripa: sobrevive al limpiar la receta (respaldo, duplicar)');
+  const ficha = T.fichaRecetaDoc(d, 'Vitel toné', '').body;
+  ok(!/Calibre|Tripa/.test(ficha), 'sin tripa: la ficha no habla de calibre ni tripa');
+  T.cerrarLote();
+  T.abrirLote(l.id);
+  ok(T.state.sinTripa === true && el('tripa-detalle').hidden === true, 'sin tripa: se recupera al reabrir el lote');
+  T.cambiarLlevaTripa(true);
+  ok(!('sinTripa' in T.datosReceta()) && T.compute(T.state).metros > 0, 'al volver a tildar, lleva tripa de nuevo');
+}
+
+console.log('\n== Sin tripa desde la receta ==');
+{
+  const { T } = cargarApp();
+  const rec = T.state.recetario.find((x) => x.tipo === 'cocido');
+  T.editarReceta(rec.id);
+  T.cambiarLlevaTripa(false);
+  T.guardarEditorReceta();
+  ok(T.recetaPorId(rec.id).data.sinTripa === true, 'la receta se guarda sin tripa');
+  const l = T.crearLote({ recetaId: rec.id });
+  ok(l.data.sinTripa === true, 'el lote nuevo sale sin tripa');
+  T.abrirLote(l.id);
+  ok(T.activaDiferente() === false, 'el lote no aparece cambiado respecto de la receta');
+  ok(!T.necesidadesCompras().items.some((x) => x.rol === 'tripa'), 'compras no pide tripa');
+  T.cerrarLote();
+  const otra = cargarApp();
+  otra.T.importarRespaldoTexto(JSON.stringify(T.datosParaRespaldo()), { recargar() {}, confirmar: () => true });
+  const T2 = cargarApp(otra.ls).T;
+  const r2 = T2.recetaPorId(rec.id);
+  ok(!!r2 && r2.data.sinTripa === true, 'el respaldo conserva la receta sin tripa');
 }
 
 console.log('\n' + (fallos ? 'FALLOS: ' + fallos : 'TODO OK'));

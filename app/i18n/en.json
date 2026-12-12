@@ -564,7 +564,6 @@
  "Estufado 48–72 h a 20–24 °C y después {d} días de secado.": "Fermentation 48–72 h at 20–24 °C and then {d} days of drying.",
  "≈{s} días de salazón + ≈{d} días de secado (merma {m} %).": "≈{s} days of salting + ≈{d} days of drying (weight loss {m} %).",
  "Se cocina el mismo día; la merma es por cocción, no por secado.": "Cooked the same day; the weight loss is from cooking, not drying.",
- "Sin secado en cámara: se cura con cura #1 (en salmuera o en la mezcla), se embute y se cocina para consumir.": "No drying in the chamber: cured with cure #1 (in brine or in the mix), stuffed and cooked to be eaten.",
  "Inmersión con volteo diario; después escurrido y secado.": "Immersion with daily turning; then draining and drying.",
  "Sin sal de cura: sólo sal común.": "No curing salt: plain salt only.",
  "{g} g de {c} → {n} ppm nitrito": "{g} g of {c} → {n} ppm nitrite",
@@ -702,5 +701,8 @@
  "{d} días": "{d} days",
  "espesor {e} cm · 2–4 °C": "thickness {e} cm · 2–4 °C",
  "Curado por equilibrio en bolsa al vacío, en heladera (2–4 °C): 1 día cada 0,5 cm de espesor más 3 días de margen. Desde unos 7 cm el tiempo crece con el cuadrado del espesor (la sal y el nitrito avanzan despacio hacia el centro). Con poca sal o mucha grasa, más días.": "Equilibrium curing in a vacuum bag, in the fridge (2–4 °C): 1 day per 0.5 cm of thickness plus 3 days of margin. From about 7 cm up, the time grows with the square of the thickness (salt and nitrite move slowly toward the center). With low salt or a lot of fat, allow more days.",
- "Pieza de {e} cm de espesor: el centro tarda mucho en recibir sal y nitrito. Respetá los días de curado en bolsa y revisá que el color quede parejo al cortar.": "Piece {e} cm thick: the center takes a long time to receive salt and nitrite. Keep to the bag-curing days and check that the color is even when you cut it."
+ "Pieza de {e} cm de espesor: el centro tarda mucho en recibir sal y nitrito. Respetá los días de curado en bolsa y revisá que el color quede parejo al cortar.": "Piece {e} cm thick: the center takes a long time to receive salt and nitrite. Keep to the bag-curing days and check that the color is even when you cut it.",
+ "Sin secado en cámara: se cura con cura #1 (en salmuera o en la mezcla) y se cocina para consumir.": "No drying in the chamber: cured with cure #1 (in brine or in the mix) and cooked to be eaten.",
+ "Lleva tripa (va embutido)": "Uses casing (stuffed)",
+ "Sin tripa: no se calculan metros ni se pide en las compras.": "No casing: no length is calculated and it is not added to shopping."
 }

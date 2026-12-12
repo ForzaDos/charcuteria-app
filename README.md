@@ -5,7 +5,7 @@
 Pensada para quien hace salames, bondiolas, pancetas, leberwurst o salmueras en su casa: pesás la carne, la app calcula la sal, la sal de cura, los aditivos y las especias, te avisa si algo es peligroso, lleva la cuenta de lo que tenés en el stock y te arma la receta en PDF para tenerla a mano en la mesada.
 
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-c75b45)](LICENSE)
-![Android y web](https://img.shields.io/badge/Android%20%2B%20web-1.2.3-e2955c)
+![Android y web](https://img.shields.io/badge/Android%20%2B%20web-1.2.4-e2955c)
 ![Offline](https://img.shields.io/badge/sin%20internet-sin%20cuentas-8e3f30)
 
 <table>
@@ -44,7 +44,7 @@ No necesita internet, no pide cuenta ni registro y no manda tus datos a ningún 
 
 - Ingredientes agrupados en **Cárnicos**, **Grasa**, **Aditivos** y **Sales de cura**, con porcentaje sobre la base cárnica y gramos.
 - Las carnes y el tocino siempre suman 100 % de la base: si cambiás uno, se acomodan los demás.
-- **Tripa y calibre**: los metros de tripa salen del calibre y de los kg de la mezcla. Cierre con **hilo o clip**; en los enteros, **papel microporoso** y **red**.
+- **Tripa y calibre** (opcionales: se destildan para piezas cocidas o frescas que no van embutidas): los metros de tripa salen del calibre y de los kg de la mezcla. Cierre con **hilo o clip**; en los enteros, **papel microporoso** y **red**.
 - **Días de curado** estimados según el tipo, el calibre y la merma.
 - **Pasos** de elaboración editables por receta, y notas.
 

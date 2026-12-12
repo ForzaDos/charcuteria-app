@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Charcutería">
-<title>Charcutería 1.2.3</title>
+<title>Charcutería 1.2.4</title>
 <style>
   :root{
     --bg:#120e0d;
@@ -298,6 +298,8 @@
   .costo-fila.sin-precio .costo-top span{color:#f0a09a}
   .costo-fila.provisorio .costo-top span{color:#f0cd8c}
   .aviso-tripa{color:#f0cd8c}
+  .check-fila{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:10px;cursor:pointer}
+  .check-fila input{width:18px;height:18px;margin:0;accent-color:#e2955c}
   .costo-fila select{width:100%;margin-top:6px;font-size:13.5px;padding:7px 30px 7px 9px}
   .env-fila{background:#17110f;border:1px solid #2a211d;border-radius:12px;padding:10px;margin-top:8px;display:grid;gap:7px}
   .env-fila label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
@@ -518,7 +520,7 @@
       <circle cx="24" cy="23" r="1.2" fill="#f7e7d8" opacity=".65"/>
     </svg>
     <div>
-      <h1>Charcutería <span class="app-version" id="app-version">1.2.3</span></h1>
+      <h1>Charcutería <span class="app-version" id="app-version">1.2.4</span></h1>
       <p>curado seco · fermentados · cocidos</p>
     </div>
     <select class="idioma-sel" id="idioma" aria-label="Idioma">
@@ -646,6 +648,9 @@
 
         <div class="card" id="card-tripa">
           <div class="card-head"><h2>Tripa</h2></div>
+          <label class="check-fila"><input type="checkbox" id="lleva-tripa" checked> <span>Lleva tripa (va embutido)</span></label>
+          <p class="hint" id="sin-tripa-hint" hidden>Sin tripa: no se calculan metros ni se pide en las compras.</p>
+          <div id="tripa-detalle">
           <div class="field" id="tripa-item-campo">
             <span class="field-label">Tripa del stock</span>
             <select id="tripa-item" aria-label="Tripa del stock"></select>
@@ -669,6 +674,7 @@
             <div class="stat"><span>Rinde por metro</span><strong id="tripa-kgm">—</strong></div>
           </div>
           <p class="hint" id="tripa-hint"></p>
+          </div>
         </div>
 
         <div class="card" id="card-envolturas">
@@ -1043,7 +1049,7 @@
     </div>
     <div class="datos-bloque">
       <h3>Acerca de</h3>
-      <p class="about-title">Charcutería <strong id="about-version">1.2.3</strong></p>
+      <p class="about-title">Charcutería <strong id="about-version">1.2.4</strong></p>
       <p class="hint">Autor: <strong>ForzaDos</strong> · calculadora offline: los datos se guardan solo en este dispositivo.</p>
     </div>
   </div>
@@ -1266,7 +1272,7 @@
 (function () {
   'use strict';
 
-  var APP_VERSION = '1.2.3';
+  var APP_VERSION = '1.2.4';
   var APP_AUTOR = 'ForzaDos';
 
   /* ===== CALC-INICIO ===== */
@@ -1425,6 +1431,11 @@
     }
   };
 
+  // Frescos, fermentados y cocidos van embutidos: llevan tripa y cierre (hilo o clip).
+  function esEmbutido(tipo) { return tipo === 'fresco' || tipo === 'fermentado' || tipo === 'cocido'; }
+  // La tripa es opcional: `sinTripa` solo se guarda cuando es true, así lo anterior sigue llevando tripa.
+  function llevaTripa(d) { return esEmbutido(d.tipo) && !d.sinTripa; }
+
   /**
    * Cálculo puro: recibe el estado y devuelve todos los derivados.
    */
@@ -1530,7 +1541,7 @@
     var diasBolsa = espesor > 0 ? Math.ceil(Math.max(espesor / 0.5, 0.29 * espesor * espesor) + 3) : 0;
     var calibre = num(s.calibre) || 40;
     var kgPorMetro = Math.PI * Math.pow(calibre / 20, 2) * 0.11;
-    var metros = kgPorMetro > 0 ? pesoMezclaKg / kgPorMetro : 0;
+    var metros = llevaTripa(s) && kgPorMetro > 0 ? pesoMezclaKg / kgPorMetro : 0;
 
     var sg = 1 + 0.00674 * salPctAgua + 0.000033 * salPctAgua * salPctAgua;
     var baume = 145 * (1 - 1 / sg);
@@ -1544,7 +1555,7 @@
     }
     var costoCura = (curaG / 1000) * precioDe(fr.nombre);
     var costoSalmuera = esBrine ? (salG / 1000) * precioDe('Sal') : 0;
-    var costoTripa = (s.tipo === 'fermentado' || s.tipo === 'cocido' || s.tipo === 'fresco') ? metros * Math.max(0, num(s.precioTripa)) : 0;
+    var costoTripa = metros * Math.max(0, num(s.precioTripa)); // metros es 0 si no lleva tripa
     var costoEnvolturas = Math.max(0, num(s.costoEnvolturas));
     var costoTotal = costoIngredientes + costoCura + costoSalmuera + costoTripa + costoEnvolturas;
     var costoManual = kg * (Math.max(0, num(s.costoCarne)) + Math.max(0, num(s.costoOtros)));
@@ -2126,8 +2137,6 @@
   };
   var CREAR = '__crear';
 
-  // Frescos, fermentados y cocidos van embutidos: llevan tripa y cierre (hilo o clip).
-  function esEmbutido(tipo) { return tipo === 'fresco' || tipo === 'fermentado' || tipo === 'cocido'; }
 
   function clavesEnvoltura(tipo) {
     return Object.keys(ENVOLTURAS).filter(function (k) { return ENVOLTURAS[k].tipos.indexOf(tipo) >= 0; });
@@ -2165,7 +2174,8 @@
 
   // Solo se guardan si corresponden al tipo: así un lote viejo no se ve distinto de su receta.
   function agregarEnvolturasData(destino, origen) {
-    if (esEmbutido(origen.tipo) && origen.tripaId) destino.tripaId = String(origen.tripaId);
+    if (llevaTripa(origen) && origen.tripaId) destino.tripaId = String(origen.tripaId);
+    if (esEmbutido(origen.tipo) && origen.sinTripa) destino.sinTripa = true;
     var env = normEnvolturas(origen.envolturas, origen.tipo);
     if (env) destino.envolturas = env;
   }
@@ -2173,7 +2183,7 @@
   // Líneas de tripa y cierre (embutidos) o papel y red (enteros), con cantidad y precio en la unidad del ítem.
   function envolturasDe(d, metros) {
     var lineas = [];
-    if (esEmbutido(d.tipo) && metros > 0) {
+    if (llevaTripa(d) && metros > 0) {
       var tr = tripaDe(d);
       lineas.push({ clave: 'tripa', nombre: tr.nombre, item: tr.item, unidad: tr.unidad,
         cantidad: tr.unidad === 'm' ? metros : NaN, precio: tr.precio, prov: tr.prov });
@@ -2373,6 +2383,16 @@
     cant.appendChild(inp);
     cant.appendChild(nodo('span', '', item ? item.unidad : def.unidad));
     fila.appendChild(cant);
+  }
+
+  // El embutido es una opción: al destildar, la tripa elegida queda en memoria por si se vuelve a tildar.
+  function cambiarLlevaTripa(lleva) {
+    if (!permisos().receta) return;
+    state.sinTripa = !lleva;
+    $('tripa-detalle').hidden = state.sinTripa;
+    $('sin-tripa-hint').hidden = !state.sinTripa;
+    recalcular();
+    guardarSesion();
   }
 
   function cambiarEnvoltura(k, cambios) {
@@ -2745,6 +2765,7 @@
     movimientos: [],
     vinculos: {},
     tripaId: '',
+    sinTripa: false,
     envolturas: null,
     costoEnvolturas: 0,
     provisorios: {},
@@ -2871,6 +2892,7 @@
     state.procesos = clone(d.procesos || []);
     state.brine = d.brine ? clone(d.brine) : { litros: 1, salPct: 10 };
     state.tripaId = d.tripaId ? String(d.tripaId) : '';
+    state.sinTripa = !!d.sinTripa;
     state.envolturas = normEnvolturas(d.envolturas, d.tipo);
     state.costoCarne = 0;
     state.costoOtros = 0;
@@ -3335,6 +3357,7 @@
       ingredientes: d.ingredientes || [],
       brine: d.brine || { litros: 1, salPct: 10 },
       tripaId: d.tripaId || '',
+      sinTripa: !!d.sinTripa,
       envolturas: d.envolturas || null,
       precios: state.precios,
       precioTripa: tripaDe(d).precio,
@@ -5076,7 +5099,7 @@
       if (s.tipo === 'entero') stats.push(['Con aditivos', fmt(r.pesoMezclaKg, 2) + ' kg']);
       stats.push(['Merma', fmt(s.merma, 0) + ' %'], ['Peso final', fmt(r.pesoFinalKg, 2) + ' kg']);
     }
-    if (emb) stats.push(['Calibre', s.calibre + ' mm']);
+    if (llevaTripa(s)) stats.push(['Calibre', s.calibre + ' mm']);
     if (dias.texto && dias.texto !== '—') stats.push(['Días de curado', esc(dias.texto)]);
     body += '<div class="stats">' + stats.map(function (x) {
       return '<div class="stat"><span>' + esc(x[0]) + '</span><strong>' + x[1] + '</strong></div>';
@@ -5112,7 +5135,7 @@
       return [esc(rotulo), esc(ln.nombre), cant];
     });
     if (env.length) {
-      body += '<h2>' + (emb ? 'Tripa y cierre' : 'Envoltura') + '</h2>' +
+      body += '<h2>' + (llevaTripa(s) ? 'Tripa y cierre' : (emb ? 'Cierre' : 'Envoltura')) + '</h2>' +
         tablaImpresion([{ label: 'Material' }, { label: 'Ítem' }, { label: 'Cantidad', num: true }], env);
     }
 
@@ -5199,7 +5222,7 @@
             [etiquetaKg(state.tipo), fmt(state.kg, 2) + ' kg'],
             ['Base cárnica', state.tipo === 'salmuera' ? '—' : fmt(r.baseKg, 2) + ' kg'],
             ['Merma', fmt(state.merma, 0) + ' %'],
-            ['Calibre', esEmbutido(state.tipo) ? state.calibre + ' mm' : '—'],
+            ['Calibre', llevaTripa(state) ? state.calibre + ' mm' : '—'],
             ['Cura', state.curaTipo === 'ninguna' ? 'Sin cura' : esc(r.curaNombre) + ' · ' + fmt(state.curaPct, 2) + ' %'],
             ['Días estimados', esc(dias.texto)]
           ]
@@ -5224,7 +5247,7 @@
             ['Pérdida', fmt(r.perdidaKg, 2) + ' kg'],
             ['Rendimiento', fmt(r.rendimiento, 1) + ' %'],
             ['Aw estimado', fmt(r.aw, 2)],
-            ['Tripa', esEmbutido(state.tipo) ? esc(tripaDe(state).nombre) + ' · ' + state.calibre + ' mm · ' + fmt(r.metros, 2) + ' m' : '—'],
+            ['Tripa', llevaTripa(state) ? esc(tripaDe(state).nombre) + ' · ' + state.calibre + ' mm · ' + fmt(r.metros, 2) + ' m' : '—'],
             ['Costo estimado', r.costoTotal > 0 ? plata(r.costoTotal) : '—']
           ]
         );
@@ -5416,6 +5439,7 @@
     if (p.receta) $('cura-pct').disabled = state.curaTipo === 'ninguna';
     $('merma').disabled = !p.merma;
     $('calibre').disabled = !p.receta;
+    $('lleva-tripa').disabled = !p.receta;
     bloquear('procesos', p.procesos);
     $('add-paso').disabled = !p.procesos;
     $('view-procesos').classList.toggle('solo-lectura', !p.procesos);
@@ -5447,6 +5471,9 @@
     $('modo-solido').hidden = esBrine;
     $('modo-salmuera').hidden = !esBrine;
     $('card-tripa').hidden = !esEmbutido(state.tipo);
+    $('lleva-tripa').checked = !state.sinTripa;
+    $('tripa-detalle').hidden = !!state.sinTripa;
+    $('sin-tripa-hint').hidden = !state.sinTripa;
     // Una receta del recetario no muestra nada del stock: tripa, cierre y costos se ven al armar el lote.
     $('tripa-item-campo').hidden = state.editandoReceta;
     $('card-envolturas').hidden = state.tipo === 'salmuera' || state.editandoReceta;
@@ -5492,7 +5519,7 @@
       hint = tx('Se cocina el mismo día; la merma es por cocción, no por secado.');
     } else if (tipo === 'fresco') {
       texto = '—';
-      hint = tx('Sin secado en cámara: se cura con cura #1 (en salmuera o en la mezcla), se embute y se cocina para consumir.');
+      hint = tx('Sin secado en cámara: se cura con cura #1 (en salmuera o en la mezcla) y se cocina para consumir.');
     } else {
       texto = '≈ ' + r.diasBrine;
       hint = tx('Inmersión con volteo diario; después escurrido y secado.');
@@ -5683,7 +5710,7 @@
     if (r.tipo === 'salmuera') d.brine = clone(r.brine || { litros: 1, salPct: 10 });
     agregarEnvolturasData(d, r);
     if (preset) {
-      ['tipo', 'kg', 'merma', 'calibre', 'curaTipo', 'curaPct', 'ingredientes', 'procesos', 'brine', 'tripaId', 'envolturas'].forEach(function (k) {
+      ['tipo', 'kg', 'merma', 'calibre', 'curaTipo', 'curaPct', 'ingredientes', 'procesos', 'brine', 'tripaId', 'sinTripa', 'envolturas'].forEach(function (k) {
         if (preset[k] !== undefined) d[k] = clone(preset[k]);
       });
     }
@@ -6278,6 +6305,7 @@
       guardarSesion();
     });
     $('tripa-item').addEventListener('change', function (e) { elegirTripa(e.target.value); });
+    $('lleva-tripa').addEventListener('change', function (e) { cambiarLlevaTripa(e.target.checked); });
     $('espesor').addEventListener('input', function (e) {
       state.espesor = clamp(num(e.target.value), 0, 30);
       recalcular();
@@ -6650,6 +6678,8 @@
     "Azúcar": "Sugar",
     "Agregar": "Add",
     "Tripa": "Casing",
+    "Lleva tripa (va embutido)": "Uses casing (stuffed)",
+    "Sin tripa: no se calculan metros ni se pide en las compras.": "No casing: no length is calculated and it is not added to shopping.",
     "Tripa del stock": "Casing from stock",
     "Calibre": "Caliber",
     "30/32 mm": "30/32 mm",
@@ -6742,7 +6772,9 @@
     "Recetario": "Recipe book",
     "Las recetas son plantillas: editarlas cambia los próximos lotes, no los que ya empezaste.": "Recipes are templates: editing them changes future batches, not the ones you already started.",
     "+ Nueva receta": "+ New recipe",
+    "Editar receta": "Edit recipe",
     "Imprimir / PDF": "Print / PDF",
+    "Iniciar lote": "Start batch",
     "Todo": "All",
     "Indicadores": "Indicators",
     "Advertencias": "Warnings",
@@ -6779,7 +6811,6 @@
     "Total de la mezcla": "Total mix",
     "(kg)": "(kg)",
     "Nombre del lote": "Batch name",
-    "Iniciar lote": "Start batch",
     "Elaborar": "Make",
     "Se descuenta del stock lo que usás hoy. Revisá qué ítem corresponde a cada ingrediente y la cantidad real.": "What you use today is deducted from stock. Check which item matches each ingredient and the actual amount.",
     "Fecha de elaboración": "Make date",
@@ -7172,7 +7203,7 @@
     "≈{s} días de curado en bolsa (espesor {e} cm) + ≈{d} días de secado (merma {m} %).": "≈{s} days of bag curing (thickness {e} cm) + ≈{d} days of drying (weight loss {m} %).",
     "≈{s} días de salazón + ≈{d} días de secado (merma {m} %).": "≈{s} days of salting + ≈{d} days of drying (weight loss {m} %).",
     "Se cocina el mismo día; la merma es por cocción, no por secado.": "Cooked the same day; the weight loss is from cooking, not drying.",
-    "Sin secado en cámara: se cura con cura #1 (en salmuera o en la mezcla), se embute y se cocina para consumir.": "No drying in the chamber: cured with cure #1 (in brine or in the mix), stuffed and cooked to be eaten.",
+    "Sin secado en cámara: se cura con cura #1 (en salmuera o en la mezcla) y se cocina para consumir.": "No drying in the chamber: cured with cure #1 (in brine or in the mix) and cooked to be eaten.",
     "Inmersión con volteo diario; después escurrido y secado.": "Immersion with daily turning; then draining and drying.",
     "Sin sal de cura: sólo sal común.": "No curing salt: plain salt only.",
     "{g} g de {c} → {n} ppm nitrito": "{g} g of {c} → {n} ppm nitrite",
@@ -7230,7 +7261,6 @@
     "Receta borrada del recetario": "Recipe deleted from the recipe book",
     "base": "base",
     "Acciones de {n}": "Actions for {n}",
-    "Editar receta": "Edit recipe",
     "Duplicar": "Duplicate",
     "Sacar de base": "Remove from base",
     "Hacer base": "Make base",
@@ -7392,6 +7422,8 @@
     "Azúcar": "Zucker",
     "Agregar": "Hinzufügen",
     "Tripa": "Darm",
+    "Lleva tripa (va embutido)": "Mit Darm (wird gefüllt)",
+    "Sin tripa: no se calculan metros ni se pide en las compras.": "Ohne Darm: Es wird keine Länge berechnet und nichts eingekauft.",
     "Tripa del stock": "Darm aus dem Lager",
     "Calibre": "Kaliber",
     "30/32 mm": "30/32 mm",
@@ -7484,7 +7516,9 @@
     "Recetario": "Rezeptbuch",
     "Las recetas son plantillas: editarlas cambia los próximos lotes, no los que ya empezaste.": "Rezepte sind Vorlagen: Wenn du sie bearbeitest, ändern sich die künftigen Chargen, nicht die bereits gestarteten.",
     "+ Nueva receta": "+ Neues Rezept",
+    "Editar receta": "Rezept bearbeiten",
     "Imprimir / PDF": "Drucken / PDF",
+    "Iniciar lote": "Charge starten",
     "Todo": "Alles",
     "Indicadores": "Kennzahlen",
     "Advertencias": "Warnungen",
@@ -7521,7 +7555,6 @@
     "Total de la mezcla": "Gesamtmasse",
     "(kg)": "(kg)",
     "Nombre del lote": "Name der Charge",
-    "Iniciar lote": "Charge starten",
     "Elaborar": "Herstellen",
     "Se descuenta del stock lo que usás hoy. Revisá qué ítem corresponde a cada ingrediente y la cantidad real.": "Vom Lager wird abgezogen, was du heute verwendest. Prüfe, welcher Artikel zu welcher Zutat gehört, und die tatsächliche Menge.",
     "Fecha de elaboración": "Herstellungsdatum",
@@ -7914,7 +7947,7 @@
     "≈{s} días de curado en bolsa (espesor {e} cm) + ≈{d} días de secado (merma {m} %).": "≈{s} Tage Pökeln im Beutel (Dicke {e} cm) + ≈{d} Tage Trocknung (Gewichtsverlust {m} %).",
     "≈{s} días de salazón + ≈{d} días de secado (merma {m} %).": "≈{s} Tage Pökeln + ≈{d} Tage Trocknung (Gewichtsverlust {m} %).",
     "Se cocina el mismo día; la merma es por cocción, no por secado.": "Wird am selben Tag gegart; der Gewichtsverlust kommt vom Garen, nicht vom Trocknen.",
-    "Sin secado en cámara: se cura con cura #1 (en salmuera o en la mezcla), se embute y se cocina para consumir.": "Ohne Kammertrocknung: Es wird mit Cure #1 gepökelt (in der Lake oder in der Masse), gefüllt und zum Verzehr gegart.",
+    "Sin secado en cámara: se cura con cura #1 (en salmuera o en la mezcla) y se cocina para consumir.": "Ohne Kammertrocknung: Es wird mit Cure #1 gepökelt (in der Lake oder in der Masse) und zum Verzehr gegart.",
     "Inmersión con volteo diario; después escurrido y secado.": "Einlegen mit täglichem Wenden; danach Abtropfen und Trocknen.",
     "Sin sal de cura: sólo sal común.": "Ohne Pökelsalz: nur gewöhnliches Salz.",
     "{g} g de {c} → {n} ppm nitrito": "{g} g {c} → {n} ppm Nitrit",
@@ -7972,7 +8005,6 @@
     "Receta borrada del recetario": "Rezept aus dem Rezeptbuch gelöscht",
     "base": "Basis",
     "Acciones de {n}": "Aktionen für {n}",
-    "Editar receta": "Rezept bearbeiten",
     "Duplicar": "Duplizieren",
     "Sacar de base": "Aus Basis entfernen",
     "Hacer base": "Zur Basis machen",

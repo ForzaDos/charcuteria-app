@@ -6,7 +6,7 @@ stock como libro de movimientos, compras y respaldo. Es **un solo archivo** (`ap
 que corre en la web y dentro de un APK Android (WebView). Repo **público** (MIT): <https://github.com/ForzaDos/charcuteria-app>, arrancó de cero el 04/11/2026 con un solo commit
 para no publicar el historial viejo. El historial anterior (con releases 1.4–1.0.9) quedó en el repo **privado**
 `ForzaDos/charcuteria-app-historial`: no hacerlo público ni copiar de ahí commits, tags ni APK viejos (tienen datos personales).
-**Versión actual: 1.2.3 (versionCode 16)**, 12/12/2026 (botón Ver en el recetario). Historial en `CHANGELOG.md`, roadmap en `PLAN.md`, decisiones en `docs/adr/`.
+**Versión actual: 1.2.4 (versionCode 17)**, 12/12/2026 (tripa opcional). Historial en `CHANGELOG.md`, roadmap en `PLAN.md`, decisiones en `docs/adr/`.
 
 ## Reglas
 - Identidad pública: **ForzaDos** (`ForzaDos <ForzaDos@users.noreply.github.com>`). Nunca apellido ni correo real.
@@ -48,7 +48,8 @@ para no publicar el historial viejo. El historial anterior (con releases 1.4–1
   `{hilo|clip|papel|red: {usar, itemId, cantidad}}` (hilo/clip = cierre de embutidos, uno solo; papel/red = enteros;
   cantidad en la unidad del ítem). `ENVOLTURAS[k].tipos` dice qué claves valen para cada tipo.
 - Tipos: `entero`, `fresco`, `fermentado`, `cocido`, `salmuera` (`TIPOS`). Embutidos (`esEmbutido`) = fresco, fermentado y
-  cocido: tripa + cierre. Cura: fresco y cocido van con #1 (con #2 → alerta roja por nitrosaminas al cocinar); entero y
+  cocido: tripa + cierre.
+  La tripa es opcional: `sinTripa: true` (solo se guarda cuando es true) y `llevaTripa(d)` decide todo lo de tripa (metros, costo, compras, hojas). No usar `esEmbutido` para preguntar por la tripa. Cura: fresco y cocido van con #1 (con #2 → alerta roja por nitrosaminas al cocinar); entero y
   fermentado con #2 (con #1 → alerta roja por botulismo). No relajar esas alertas.
 - `kg` de la receta: en `entero` es el peso de la carne (los aditivos se suman encima); en fermentado y cocido es la mezcla
   total (la base cárnica sale de dividir por 1 + % de aditivos); en salmuera, la carne.

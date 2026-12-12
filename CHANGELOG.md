@@ -2,6 +2,10 @@
 
 La numeración actual es **1.0.x**. Las releases **1.4 a 1.7** son builds anteriores a ese cambio de numeración; se conservan como histórico.
 
+## 1.2.4 — 2026-12-12
+
+- **La tripa es opcional.** En frescos, fermentados y cocidos hay una casilla **«Lleva tripa (va embutido)»**, marcada de entrada. Si la destildás (por ejemplo, para un vitel toné), la receta no pide tripa ni calibre, no la suma al costo ni a las compras y no la descuenta del stock. El cierre con hilo o clip sigue siendo aparte, con su opción «Sin cierre».
+
 ## 1.2.3 — 2026-12-12
 
 - **Ver una receta sin editarla**: en el recetario, cada receta tiene un botón **Ver** (también se abre tocando el nombre). Muestra la ficha completa (datos, avisos, ingredientes en gramos, tripa o envoltura, pasos y notas) y desde ahí se puede editar, imprimir o iniciar un lote.

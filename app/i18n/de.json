@@ -564,7 +564,6 @@
  "Estufado 48–72 h a 20–24 °C y después {d} días de secado.": "Reifung (warm) 48–72 h bei 20–24 °C, danach {d} Tage Trocknung.",
  "≈{s} días de salazón + ≈{d} días de secado (merma {m} %).": "≈{s} Tage Pökeln + ≈{d} Tage Trocknung (Gewichtsverlust {m} %).",
  "Se cocina el mismo día; la merma es por cocción, no por secado.": "Wird am selben Tag gegart; der Gewichtsverlust kommt vom Garen, nicht vom Trocknen.",
- "Sin secado en cámara: se cura con cura #1 (en salmuera o en la mezcla), se embute y se cocina para consumir.": "Ohne Kammertrocknung: Es wird mit Cure #1 gepökelt (in der Lake oder in der Masse), gefüllt und zum Verzehr gegart.",
  "Inmersión con volteo diario; después escurrido y secado.": "Einlegen mit täglichem Wenden; danach Abtropfen und Trocknen.",
  "Sin sal de cura: sólo sal común.": "Ohne Pökelsalz: nur gewöhnliches Salz.",
  "{g} g de {c} → {n} ppm nitrito": "{g} g {c} → {n} ppm Nitrit",
@@ -702,5 +701,8 @@
  "{d} días": "{d} Tage",
  "espesor {e} cm · 2–4 °C": "Dicke {e} cm · 2–4 °C",
  "Curado por equilibrio en bolsa al vacío, en heladera (2–4 °C): 1 día cada 0,5 cm de espesor más 3 días de margen. Desde unos 7 cm el tiempo crece con el cuadrado del espesor (la sal y el nitrito avanzan despacio hacia el centro). Con poca sal o mucha grasa, más días.": "Gleichgewichtspökeln im Vakuumbeutel, im Kühlschrank (2–4 °C): 1 Tag pro 0,5 cm Dicke plus 3 Tage Reserve. Ab etwa 7 cm wächst die Zeit mit dem Quadrat der Dicke (Salz und Nitrit wandern langsam zur Mitte). Bei wenig Salz oder viel Fett mehr Tage einplanen.",
- "Pieza de {e} cm de espesor: el centro tarda mucho en recibir sal y nitrito. Respetá los días de curado en bolsa y revisá que el color quede parejo al cortar.": "Stück mit {e} cm Dicke: Die Mitte braucht lange, bis Salz und Nitrit ankommen. Halte die Pökeltage im Beutel ein und prüfe beim Aufschneiden, ob die Farbe gleichmäßig ist."
+ "Pieza de {e} cm de espesor: el centro tarda mucho en recibir sal y nitrito. Respetá los días de curado en bolsa y revisá que el color quede parejo al cortar.": "Stück mit {e} cm Dicke: Die Mitte braucht lange, bis Salz und Nitrit ankommen. Halte die Pökeltage im Beutel ein und prüfe beim Aufschneiden, ob die Farbe gleichmäßig ist.",
+ "Sin secado en cámara: se cura con cura #1 (en salmuera o en la mezcla) y se cocina para consumir.": "Ohne Kammertrocknung: Es wird mit Cure #1 gepökelt (in der Lake oder in der Masse) und zum Verzehr gegart.",
+ "Lleva tripa (va embutido)": "Mit Darm (wird gefüllt)",
+ "Sin tripa: no se calculan metros ni se pide en las compras.": "Ohne Darm: Es wird keine Länge berechnet und nichts eingekauft."
 }
